@@ -255,10 +255,10 @@
   .mbtns .cancel{border:1px solid var(--line);color:var(--muted)}
 
   /* detail view */
-  .detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:200;overflow:auto}
+  .detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-start;justify-content:center;padding:20px;z-index:200;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .detail-overlay.open{display:flex}
-  .detail-panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:900px;width:100%;padding:24px;position:relative}
-  .detail-close{position:absolute;top:16px;right:16px;font-size:1.4rem;color:var(--muted);padding:6px;border-radius:50%}
+  .detail-panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:900px;width:100%;padding:24px;position:relative;margin:auto;flex:0 0 auto}
+  .detail-close{position:absolute;top:16px;right:16px;font-size:1.4rem;color:var(--muted);padding:6px;border-radius:50%;z-index:6}
   .detail-close:hover{color:var(--text);background:var(--panel)}
   .detail-cols{display:flex;gap:26px;flex-wrap:wrap}
   .detail-poster{width:240px;flex-shrink:0}
@@ -306,6 +306,9 @@
     font-weight:600;display:none;z-index:400;box-shadow:0 8px 30px rgba(0,0,0,.5);
   }
   .toast.show{display:block;animation:fade .25s}
+  .to-top{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--violet);color:var(--text);font-size:1.3rem;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:120;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s;cursor:pointer}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{border-color:var(--orange);color:var(--orange)}
   @keyframes fade{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%)}}
 
   footer{max-width:1200px;margin:0 auto;padding:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
@@ -360,13 +363,82 @@
   .modal-box .ok.danger:hover{filter:brightness(1.08)}
   .card .actions .mini{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   @media(max-width:640px){
-    .top-inner{gap:10px}
-    .hero h1{font-size:1.8rem}
-    .hero.small h1{font-size:1.4rem}
-    .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-    .search-wrap{order:5;max-width:none;flex-basis:100%}
-    .detail-cols{flex-direction:column}
-    .detail-poster{width:100%;max-width:280px;margin:0 auto}
+    header.top{position:static}
+    .top-inner{gap:8px;padding:10px 14px}
+    .brand{font-size:1.08rem}
+    .auth-btn{margin-left:auto;padding:8px 12px;font-size:.82rem}
+    .add-title-btn{padding:8px 12px;font-size:.82rem}
+    nav.tabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:stretch;margin:0;padding:0;overflow:visible}
+    nav.tabs .nav-right{display:contents}
+    nav.tabs button{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:36px;padding:4px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:.72rem;font-weight:700;line-height:1.15;white-space:normal;overflow-wrap:anywhere;flex:none}
+    nav.tabs button[data-tab="home"]{grid-column:span 4;order:1;color:var(--teal);border-color:var(--teal)}
+    nav.tabs button[data-tab="watched"]{grid-column:span 4;order:2}
+    nav.tabs button[data-tab="watchlist"]{grid-column:span 4;order:3}
+    nav.tabs button[data-tab="films"]{grid-column:span 3;order:4}
+    nav.tabs button[data-tab="anime"]{grid-column:span 2;order:5}
+    nav.tabs button[data-tab="cartoon"]{grid-column:span 4;order:6}
+    nav.tabs button[data-tab="series"]{grid-column:span 3;order:7}
+    nav.tabs button[data-tab="games"]{grid-column:span 2;order:8;color:var(--orange);border-color:var(--orange)}
+    nav.tabs button[data-tab="gameTop"]{grid-column:span 3;order:9}
+    nav.tabs button[data-tab="suggest"]{grid-column:span 4;order:10}
+    nav.tabs button[data-tab="profile"]{grid-column:span 3;order:11;color:var(--violet);border-color:var(--violet)}
+    nav.tabs button.active,nav.tabs button.home.active,nav.tabs button.game.active,nav.tabs button.profile.active{background:var(--grad);color:#0a0a0f;border-color:transparent}
+    .search-wrap{order:5;max-width:none;flex-basis:100%;margin-left:0;min-width:0}
+    main{padding:16px 14px 64px}
+    footer{padding:16px 14px;flex-direction:column;gap:6px}
+    .hero{padding:20px 0 16px;gap:14px;margin-bottom:18px}
+    .hero.small{padding:14px 0 12px;margin-bottom:14px}
+    .hero h1{font-size:1.75rem}
+    .hero.small h1{font-size:1.35rem}
+    .hero p{margin-top:10px;font-size:.96rem}
+    .hero .tags{margin-top:14px}
+    .home-sec{margin-bottom:26px}
+    .home-sec .hd h2{font-size:1.2rem}
+    .bar{gap:8px}
+    .bar h2{font-size:1.15rem;flex:1 1 100%}
+    .bar .spacer{display:none}
+    .bar select.filter{flex:1 1 45%;min-width:0}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+    .poster{height:auto;aspect-ratio:2/3;font-size:1.1rem;padding:6px}
+    .poster .badge{font-size:.58rem;padding:2px 6px;top:5px;left:5px}
+    .poster .year{font-size:.6rem;padding:1px 5px;bottom:5px;left:5px}
+    .poster .rate{font-size:.66rem;padding:2px 6px;bottom:5px;right:5px}
+    .poster .rank{font-size:.64rem;padding:2px 6px;top:5px;right:5px}
+    .card{border-radius:12px}
+    .card .meta{padding:8px;gap:4px}
+    .card .t{font-size:.8rem;line-height:1.25}
+    .card .sub{font-size:.68rem}
+    .card .actions{padding-top:6px;gap:4px}
+    .mini{padding:6px 4px;font-size:.66rem}
+    .home-sec .hd{margin-bottom:10px}
+    .home-sec .more-btn{padding:9px 14px;font-size:.8rem}
+    .to-top{right:12px;bottom:14px}
+    .folders{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    .folder{min-height:108px;padding:12px}
+    .newlist input{min-width:0}
+    .suggest-col{min-width:0;max-width:none}
+    .profile-head{padding:16px;gap:14px}
+    .profile-head .nm{font-size:1.2rem}
+    .settings-box,.creator-box{padding:16px}
+    .setting-row{gap:12px}
+    input,select,textarea{font-size:16px}
+    .modal{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .modal-box{margin:auto;padding:18px}
+    .toast{max-width:calc(100vw - 28px);text-align:center}
+    .detail-overlay{padding:8px}
+    .detail-panel{padding:16px;padding-top:58px;border-radius:16px}
+    .detail-close{position:fixed;top:10px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;font-size:1.35rem;color:#fff;background:rgba(16,16,24,.82);border:1px solid rgba(255,255,255,.22);box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:230}
+    .detail-cols{flex-direction:column;gap:16px}
+    .detail-poster{width:100%;max-width:220px;margin:0 auto}
+    .detail-info{min-width:0}
+    .detail-info h2{font-size:1.5rem}
+    .rating-strip{gap:8px}
+    .rate-box{flex:1 1 calc(50% - 4px);min-width:0;padding:10px 8px}
+    .detail-actions{gap:8px}
+    .detail-actions .big-btn{flex:1 1 100% !important;min-width:0;width:100%}
+    .big-btn{min-width:120px;padding:12px 12px;font-size:.92rem}
+    .comment-form input{min-width:0}
+    .comment .chd{flex-wrap:wrap}
   }
 </style>
 </head>
@@ -624,6 +696,7 @@
   </div>
 </div>
 
+<button class="to-top" id="toTopBtn" type="button" aria-label="Наверх" title="Наверх">↑</button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1825,6 +1898,7 @@
     $('detailContent').appendChild(sec);
   }
 
+  var detailPushed=false, curDetailId=null;
   function openDetail(id){
     var it=byId(id);if(!it)return;
     logHistory(id);
@@ -1844,9 +1918,9 @@
     genreParts(it.genre).forEach(function(p){
       var sp=document.createElement('span');sp.textContent=p;sp.style.cursor='pointer';sp.title='Показать всё в жанре «'+p+'»';
       sp.addEventListener('click',function(){
-        closeDetail();
+        closeDetail(true);
         var tb=typeTabFor[it.type]||'films';
-        switchTab(tb);state.genre=p;state.year='';populateFilters();syncFilterValues();render();
+        switchTab(tb,'replace');state.genre=p;state.year='';populateFilters();syncFilterValues();render();
       });
       g.appendChild(sp);
     });
@@ -1930,30 +2004,55 @@
     box.appendChild(cols);
     renderComments(id);
     $('detailOverlay').classList.add('open');
-    try{var hh='#title='+encodeURIComponent(id);if(location.hash!==hh)history.replaceState(null,'',location.pathname+location.search+hh);}catch(e){}
+    curDetailId=id;
+    try{var hh='#title='+encodeURIComponent(id);if(location.hash!==hh){history.pushState({sffDetail:1},'',location.pathname+location.search+hh);detailPushed=true;}}catch(e){}
   }
-  function closeDetail(){
+  function closeDetail(fromHistory){
     $('detailOverlay').classList.remove('open');
-    try{if(/^#title=/.test(location.hash||''))history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    curDetailId=null;
+    if(fromHistory===true){detailPushed=false;return;}
+    try{
+      if(detailPushed){detailPushed=false;history.back();}
+      else if(/^#title=/.test(location.hash||''))history.replaceState(null,'',location.pathname+location.search);
+    }catch(e){}
   }
   function handleHash(){
     var m=/^#title=(.+)$/.exec(location.hash||'');
-    if(!m)return;
-    var hid=decodeURIComponent(m[1]);
-    if(byId(hid)){ if(!$('detailOverlay').classList.contains('open'))openDetail(hid); }
+    if(m){
+      var hid=decodeURIComponent(m[1]);
+      if(byId(hid) && (curDetailId!==hid || !$('detailOverlay').classList.contains('open')))openDetail(hid);
+      return;
+    }
+    if($('detailOverlay').classList.contains('open'))closeDetail(true);
+    var tm=/^#tab=([A-Za-z]+)$/.exec(location.hash||'');
+    var tab=(tm && TAB_HASH_OK[tm[1]])?tm[1]:'home';
+    if(state.tab!==tab){
+      if(state.q){state.q='';var si=$('searchInput');if(si)si.value='';}
+      switchTab(tab,'none');
+    }
   }
   function shareTitle(id){
     var base=String(location.href||'').split('#')[0];
     var url=base+'#title='+encodeURIComponent(id);
+    var it=byId(id);
     function done(){toast('Ссылка скопирована');}
     function fallback(){
       try{var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);if(ok){done();return;}}catch(e){}
       toast('Не удалось скопировать ссылку');
     }
+    function copyLink(){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallback();});return;}
+      }catch(e){}
+      fallback();
+    }
     try{
-      if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallback();});return;}
+      if(navigator.share && window.matchMedia && window.matchMedia('(max-width:640px)').matches){
+        navigator.share({title:(it?it.title+' — ':'')+'sonrayftfilms',url:url}).catch(function(err){if(err && err.name==='AbortError')return;copyLink();});
+        return;
+      }
     }catch(e){}
-    fallback();
+    copyLink();
   }
 
   var pendingListId=null;
@@ -2018,8 +2117,11 @@
     yearFilter.value=state.year||'';
   }
 
-  function switchTab(tab){
-    if(state.tab!==tab){state.genre='';state.year='';}
+  var TAB_HASH_OK={watched:1,watchlist:1,films:1,anime:1,cartoon:1,series:1,games:1,gameTop:1,suggest:1,profile:1};
+  function tabToHash(tab){return (tab==='home'||!TAB_HASH_OK[tab])?'':('#tab='+encodeURIComponent(tab));}
+  function switchTab(tab,histMode){
+    var tabChanged=(state.tab!==tab);
+    if(tabChanged){state.genre='';state.year='';}
     if(tab==='home'||tab==='profile'||tab==='suggest'){state.q='';var si=$('searchInput');if(si&&si.value)si.value='';}
     var plo=$('playlistOverlay');if(plo)plo.classList.remove('open');
     state.tab=tab;
@@ -2032,7 +2134,7 @@
     // hero size: small on category tabs
     var catHero=$('catHero');
     catHero.className='hero '+((tab==='watched'||tab==='gameTop')?'':'small');
-    var texts={films:'Рейтинги и обзоры на просмотренные фильмы.',anime:'Рейтинги и обзоры на просмотренное аниме.',cartoon:'Рейтинги и обзоры на просмотренные мультфильмы.',series:'Рейтинги и обзоры на просмотренные сериалы.',games:'Игры с моими оценками',home:'Рейтинги и обзоры на просмотренные фильмы.',watched:'',watchlist:'Фильмы, которые хочется посмотреть, и игры, в которые хочется поиграть. Добавляет только создатель сайта.',gameTop:''};
+    var texts={films:'Рейтинги и обзоры на просмотренные фильмы.',anime:'Рейтинги и обзоры на просмотренное аниме.',cartoon:'Рейтинги и обзоры на просмотренные мультфильмы.',series:'Рейтинги и обзоры на просмотренные сериалы.',games:'Игры с моими оценками',home:'Рейтинги и обзоры на просмотренные фильмы.',watched:'Лучший по рейтингу из просмотренных.',watchlist:'Фильмы, которые хочется посмотреть, и игры, в которые хочется поиграть. Добавляет только создатель сайта.',gameTop:''};
     $('catHeroText').textContent=texts[tab]||'';
     var ht=$('catHeroTitle');
     if(ht)ht.innerHTML = tab==='watchlist' ? '<span class="grad-text">Буду</span> смотреть/играть' : (tab==='games' ? 'Все <span class="grad-text">игры</span>, в которые я уже сыграл' : (tab==='gameTop' ? 'Рейтинг <span class="grad-text">лучших игр</span>' : (tab==='watched' ? 'Лучшие по <span class="grad-text">рейтингу</span>' : (tab==='anime' ? 'Рейтинги и обзоры на <span class="grad-text">аниме</span>' : 'Рейтинги и обзоры на <span class="grad-text">просмотренные</span>'))));
@@ -2040,6 +2142,27 @@
     else if(isProfile)renderProfile();
     else if(isSuggest)renderSuggest();
     else render();
+    if(tabChanged && histMode!=='none'){try{window.scrollTo(0,0);}catch(e){}}
+    if(histMode!=='none' && tab!=='search' && tab!=='all'){
+      var th=tabToHash(tab);
+      try{
+        if(location.hash!==th){
+          var cur=location.hash||'';
+          if(histMode==='replace' || /^#title=/.test(cur)) history.replaceState({sffTab:tab},'',location.pathname+location.search+th);
+          else history.pushState({sffTab:tab},'',location.pathname+location.search+th);
+        }
+      }catch(e){}
+    }
+    try{
+      var nav=document.getElementById('mainTabs');
+      if(nav && nav.scrollWidth>nav.clientWidth+2){
+        var act=nav.querySelector('button.active');
+        if(act){
+          var nr=nav.getBoundingClientRect(), ar=act.getBoundingClientRect();
+          if(ar.left<nr.left+4 || ar.right>nr.right-4) nav.scrollLeft += (ar.left+ar.width/2)-(nr.left+nr.width/2);
+        }
+      }
+    }catch(e){}
   }
 
   function gotoProfile(){switchTab('profile');}
@@ -2512,11 +2635,11 @@
   $('logoutBtn').addEventListener('click',function(){
     if(API.enabled){
       API.req('POST','/api/auth/logout').then(function(){
-        state.user=null;state.serverAuth=false;state.serverOwner=false;state.avatar=null;state.avatarFrom=null;state.ratings={};state.myLikes=[];state.myDislikes=[];saveState();updateAuthUI();switchTab('home');toast('Выход из аккаунта');API.refresh();
+        state.user=null;state.serverAuth=false;state.serverOwner=false;state.avatar=null;state.avatarFrom=null;state.ratings={};state.myLikes=[];state.myDislikes=[];saveState();updateAuthUI();switchTab('home','replace');toast('Выход из аккаунта');API.refresh();
       }).catch(function(){toast('Не удалось выйти из аккаунта');});
       return;
     }
-    state.user=null;state.avatar=null;state.avatarFrom=null;state.saved=[];state.myLikes=[];state.myDislikes=[];state.history=[];saveState();updateAuthUI();switchTab('home');toast('Выход из аккаунта');
+    state.user=null;state.avatar=null;state.avatarFrom=null;state.saved=[];state.myLikes=[];state.myDislikes=[];state.history=[];saveState();updateAuthUI();switchTab('home','replace');toast('Выход из аккаунта');
   });
   $('changeAvatarBtn').addEventListener('click',function(){$('avatarInput').click();});
   function compressAvatar(file,cb){
@@ -2598,6 +2721,8 @@
   $('detailClose').addEventListener('click',closeDetail);
   $('detailOverlay').addEventListener('click',function(e){if(e.target===$('detailOverlay'))closeDetail();});
   window.addEventListener('hashchange',handleHash);
+  window.addEventListener('popstate',handleHash);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('detailOverlay').classList.contains('open'))closeDetail();var _pl=$('playlistOverlay');if(_pl&&_pl.classList.contains('open'))_pl.classList.remove('open');}});
   $('playlistClose').addEventListener('click',function(){$('playlistOverlay').classList.remove('open');});
   $('playlistOverlay').addEventListener('click',function(e){if(e.target===$('playlistOverlay'))$('playlistOverlay').classList.remove('open');});
   $('darkModeToggle').addEventListener('change',function(){state.theme=this.checked?'dark':'light';storage.setItem('sff_theme',state.theme);applyTheme();});
@@ -2706,13 +2831,18 @@
     switchTab('suggest');
   }
 
+  var toTopBtn=$('toTopBtn');
+  function updToTop(){if(!toTopBtn)return;var y=window.pageYOffset||document.documentElement.scrollTop||0;toTopBtn.classList.toggle('show',y>420);}
+  window.addEventListener('scroll',updToTop,{passive:true});
+  if(toTopBtn)toTopBtn.addEventListener('click',function(){window.scrollTo(0,0);});
+
   // init
   $('year').textContent=new Date().getFullYear();
   $('twitchLink').href='https://www.twitch.tv/sonrayftdeath';
   populateFilters();
   loadState();
   updateHeroCount();
-  switchTab('home');
+  switchTab('home','none');
   handleHash();
   API.init(function(){
     if(!API.enabled)return;
